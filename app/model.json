@@ -1,6 +1,6 @@
 {
     "application": {
-        "title": "Requirements Engineering Friend Tracker (FS2026)",
+        "title": "Aakash & Jelmer Friend Tracker (FS2026)",
         "formList": [
             {
                 "id": "FriendForm",
@@ -10,19 +10,34 @@
                     {
                         "id": "familyName",
                         "type": "text",
-                        "name": "FamilyName",
+                        "name": "Family Name",
                         "width": 1,
                         "required": true
                     },
                     {
                         "id": "firstName",
                         "type": "text",
-                        "name": "FirstName",
+                        "name": "First Name",
                         "width": 1,
                         "required": true
                     },
                     {
-                        "id":   "location",
+                        "id": "nickname",
+                        "type": "text",
+                        "name": "Nickname",
+                        "width": 2,
+                        "required": true
+                    },
+                    {
+                        "id": "group",
+                        "type": "autocomplete",
+                        "name": "Group",
+                        "url": "/group",
+                        "form": "GroupForm",
+                        "width": 2
+                    },
+                    {
+                        "id": "location",
                         "type": "autocomplete",
                         "name": "Location",
                         "url": "/location",
@@ -36,7 +51,7 @@
                         "width": 2
                     },
                     {
-                        "id": "comment",
+                        "id": "comments",
                         "type": "text",
                         "name": "Comments",
                         "width": 2,
@@ -65,9 +80,102 @@
                     {
                         "id": "name",
                         "type": "text",
-                        "name": "LocationName",
+                        "name": "Location Name",
                         "width": 2,
                         "required": true
+                    },
+                    {
+                        "id": "comments",
+                        "type": "text",
+                        "name": "Comments",
+                        "width": 2,
+                        "height": 4
+                    },
+                    {
+                        "type": "deleteButton",
+                        "name": "Delete"
+                    },
+                    {
+                        "type": "cancelButton",
+                        "name": "Cancel"
+                    },
+                    {
+                        "type": "okButton",
+                        "name": "Ok"
+                    }
+                ]
+            },
+            {
+                "id": "GroupForm",
+                "title": "Group",
+                "url": "/group",
+                "formFieldList": [
+                    {
+                        "id": "name",
+                        "type": "text",
+                        "name": "Group Name",
+                        "width": 2,
+                        "required": true
+                    },
+                    {
+                        "id": "creationDate",
+                        "type": "date",
+                        "name": "Creation Date",
+                        "width": 2
+                    },
+                    {
+                        "id": "comments",
+                        "type": "text",
+                        "name": "Comments",
+                        "width": 2,
+                        "height": 4
+                    },
+                    {
+                        "type": "deleteButton",
+                        "name": "Delete"
+                    },
+                    {
+                        "type": "cancelButton",
+                        "name": "Cancel"
+                    },
+                    {
+                        "type": "okButton",
+                        "name": "Ok"
+                    }
+                ]
+            },
+            {
+                "id": "ActivityForm",
+                "title": "Activity",
+                "url": "/activity",
+                "formFieldList": [
+                    {
+                        "id": "name",
+                        "type": "text",
+                        "name": "Activity Name",
+                        "width": 2,
+                        "required": true
+                    },
+                    {
+                        "id": "date",
+                        "type": "date",
+                        "name": "Date",
+                        "width": 2
+                    },
+                    {
+                        "id": "location",
+                        "type": "autocomplete",
+                        "name": "Location",
+                        "url": "/location",
+                        "form": "LocationForm",
+                        "width": 2
+                    },
+                    {
+                        "id": "comments",
+                        "type": "text",
+                        "name": "Comments",
+                        "width": 2,
+                        "height": 4
                     },
                     {
                         "type": "deleteButton",
@@ -85,11 +193,11 @@
             },
             {
                 "id": "AddActivityForm",
-                "title": "Activity",
+                "title": "Add Activity to Friend",
                 "url": "/friend/:friendKey/activity",
                 "formFieldList": [
                     {
-                        "id":   "activity",
+                        "id": "activity",
                         "type": "autocomplete",
                         "name": "Activity",
                         "url": "/activity",
@@ -111,12 +219,41 @@
                         "name": "Ok"
                     }
                 ]
+            },
+            {
+                "id": "AddFriendForm",
+                "title": "Add Friend to Activity",
+                "url": "/activity/:activityKey/friend",
+                "formFieldList": [
+                    {
+                        "id": "friend",
+                        "type": "autocomplete",
+                        "name": "Friend",
+                        "url": "/friend",
+                        "defaultKey": "friendKey",
+                        "readonly": true,
+                        "form": "FriendForm",
+                        "width": 2
+                    },
+                    {
+                        "type": "deleteButton",
+                        "name": "Delete"
+                    },
+                    {
+                        "type": "cancelButton",
+                        "name": "Cancel"
+                    },
+                    {
+                        "type": "okButton",
+                        "name": "Ok"
+                    }
+                ]
             }
         ],
         "pageList": [
             {
                 "id": "mainmenu",
-                "name": "MainMenu",
+                "name": "Main Menu",
                 "elementList": [
                     {
                         "type": "button",
@@ -127,10 +264,24 @@
                     },
                     {
                         "type": "button",
-                        "name": "Location",
+                        "name": "Locations",
                         "icon": "fa-cubes",
                         "color": "yellow",
                         "page": "locationspage"
+                    },
+                    {
+                        "type": "button",
+                        "name": "Groups",
+                        "icon": "fa-weixin",
+                        "color": "wisteria",
+                        "page": "groupspage"
+                    },
+                    {
+                        "type": "button",
+                        "name": "Activities",
+                        "icon": "fa-calendar",
+                        "color": "orange",
+                        "page": "activitiespage"
                     }
                 ]
             },
@@ -142,7 +293,7 @@
                     },
                     {
                         "type": "newButton",
-                        "name": "NewFriend",
+                        "name": "New Friend",
                         "icon": "fa-user",
                         "color": "green",
                         "form": {
@@ -155,8 +306,42 @@
                         "color": "blue",
                         "search": true,
                         "url": "/friend",
+                        "page": "frienddetailspage"
+                    }
+                ]
+            },
+            {
+                "id": "frienddetailspage",
+                "elementList": [
+                    {
+                        "type": "backbutton"
+                    },
+                    {
+                        "type": "button",
+                        "name": "Edit Friend",
+                        "icon": "fa-user",
+                        "color": "green",
                         "form": {
                             "form": "FriendForm"
+                        }
+                    },
+                    {
+                        "type": "newButton",
+                        "name": "Add Activity",
+                        "icon": "fa-calendar",
+                        "color": "green",
+                        "form": {
+                            "form": "AddActivityForm"
+                        }
+                    },
+                    {
+                        "type": "list",
+                        "icon": "fa-calendar",
+                        "color": "orange",
+                        "search": true,
+                        "url": "/friend/:friendKey/activity",
+                        "form": {
+                            "form": "ActivityForm"
                         }
                     }
                 ]
@@ -169,10 +354,9 @@
                     },
                     {
                         "type": "newButton",
-                        "name": "NewLocation",
+                        "name": "New Location",
                         "icon": "fa-home",
                         "color": "green",
-                        "width": 2,
                         "form": {
                             "form": "LocationForm"
                         }
@@ -180,11 +364,124 @@
                     {
                         "type": "list",
                         "icon": "fa-home",
-                        "color": "blue",
+                        "color": "yellow",
                         "search": true,
                         "url": "/location",
+                        "page": "locationdetailspage"
+                    }
+                ]
+            },
+            {
+                "id": "locationdetailspage",
+                "elementList": [
+                    {
+                        "type": "backbutton"
+                    },
+                    {
+                        "type": "button",
+                        "name": "Edit Location",
+                        "icon": "fa-home",
+                        "color": "green",
                         "form": {
                             "form": "LocationForm"
+                        }
+                    },
+                    {
+                        "type": "list",
+                        "icon": "fa-calendar",
+                        "color": "orange",
+                        "search": true,
+                        "url": "/location/:locationKey/activity",
+                        "form": {
+                            "form": "ActivityForm"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "groupspage",
+                "elementList": [
+                    {
+                        "type": "backbutton"
+                    },
+                    {
+                        "type": "newButton",
+                        "name": "New Group",
+                        "icon": "fa-weixin",
+                        "color": "green",
+                        "form": {
+                            "form": "GroupForm"
+                        }
+                    },
+                    {
+                        "type": "list",
+                        "icon": "fa-weixin",
+                        "color": "wisteria",
+                        "search": true,
+                        "url": "/group",
+                        "form": {
+                            "form": "GroupForm"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "activitiespage",
+                "elementList": [
+                    {
+                        "type": "backbutton"
+                    },
+                    {
+                        "type": "newButton",
+                        "name": "New Activity",
+                        "icon": "fa-calendar",
+                        "color": "green",
+                        "form": {
+                            "form": "ActivityForm"
+                        }
+                    },
+                    {
+                        "type": "list",
+                        "icon": "fa-calendar",
+                        "color": "orange",
+                        "search": true,
+                        "url": "/activity",
+                        "page": "activitydetailspage"
+                    }
+                ]
+            },
+            {
+                "id": "activitydetailspage",
+                "elementList": [
+                    {
+                        "type": "backbutton"
+                    },
+                    {
+                        "type": "button",
+                        "name": "Edit Activity",
+                        "icon": "fa-calendar",
+                        "color": "green",
+                        "form": {
+                            "form": "ActivityForm"
+                        }
+                    },
+                    {
+                        "type": "newButton",
+                        "name": "Add Friend",
+                        "icon": "fa-user",
+                        "color": "green",
+                        "form": {
+                            "form": "AddFriendForm"
+                        }
+                    },
+                    {
+                        "type": "list",
+                        "icon": "fa-user",
+                        "color": "blue",
+                        "search": true,
+                        "url": "/activity/:activityKey/friend",
+                        "form": {
+                            "form": "FriendForm"
                         }
                     }
                 ]
